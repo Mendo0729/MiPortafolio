@@ -89,7 +89,14 @@ const projects = [
     description: 'Plataforma web corporativa orientada a presentar servicios, programas y recursos de psicología de forma clara, accesible y profesional para sus usuarios.',
     image: coinpsiImage,
     stack: ['Plataforma web', 'Servicios', 'Producción'],
-    site: 'https://coinpsi.mendotech.lat',
+    site: 'https://www.coinpsi.org',
+  },
+  {
+    title: 'My Virtual Closet',
+    description: 'Aplicación web progresiva para organizar prendas, crear outfits y gestionar un armario virtual desde el móvil o escritorio, incorporando procesamiento de imágenes y funciones asistidas por IA.',
+    image: 'https://raw.githubusercontent.com/Mendo0729/My-Virtual-Closet/main/src/assets/logo-my-virtual-closet.png',
+    stack: ['PWA', 'React', 'IA'],
+    site: 'https://closet.mendotech.lat',
   },
 ]
 
