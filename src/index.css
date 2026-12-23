@@ -143,3 +143,47 @@ footer { padding: 18px 0 28px; text-align: center; color: #737581; font-size: .7
   .timeline-item { grid-template-columns: 1fr; }
   .timeline-item time { margin-top: -10px; }
 }
+.system-cover {
+  display: grid;
+  place-items: center;
+  color: #c6a8ff;
+  background:
+    radial-gradient(ellipse at center, #7639ef40, transparent 72%),
+    linear-gradient(#9273ff0d 1px, transparent 1px) center / 24px 24px,
+    linear-gradient(90deg, #9273ff0d 1px, transparent 1px) center / 24px 24px,
+    #100e20;
+}
+.project-card:nth-child(2) .system-cover { color: #7cd9ff; background-color: #081e31; }
+.project-body p { font-size: .9rem; }
+.project-card, .project-body { display: flex; flex-direction: column; }
+.project-body { flex: 1; }
+.project-actions { margin-top: auto; }
+.credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.credential {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  background: linear-gradient(110deg, #171527, #10121b);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.issuer-logo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #090a11;
+  border: 1px solid var(--line);
+}
+.credential span { color: #baaff0; font-size: .8rem; }
+.credential h3 { font-size: 1rem; line-height: 1.45; margin: 6px 0 0; }
+@media (min-width: 981px) { .skills-grid { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 721px) and (max-width: 980px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) {
+  .credential-grid { grid-template-columns: 1fr; }
+  .credential { gap: 12px; padding: 16px; }
+  .issuer-logo { flex-basis: 48px; height: 48px; }
+  .credential h3 { font-size: .94rem; }
+}

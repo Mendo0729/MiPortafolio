@@ -58,7 +58,7 @@ html {
 }
 
 section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 0;
 }
 
 @media (max-width: 980px) {
@@ -75,4 +75,19 @@ section[id] {
     width: 100%;
     padding: 12px 14px;
   }
+}
+
+.main-nav a { border: 1px solid transparent; }
+.cv-button { white-space: nowrap; }
+@media (min-width: 981px) and (max-width: 1240px) {
+  .topbar { padding-inline: 22px; gap: 14px; }
+  .main-nav { gap: 3px; }
+  .main-nav a { padding-inline: 8px; }
+}
+@media (max-width: 980px) {
+  .main-nav { max-height: calc(100dvh - 74px); overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

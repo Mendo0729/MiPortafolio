@@ -1,4 +1,7 @@
-import { motion } from 'framer-motion'
+import { FaAws, FaLinkedinIn, FaLinux } from 'react-icons/fa'
+import { SiOracle, SiReact, SiNodedotjs, SiGit, SiDocker, SiVmware, SiRender, SiNginx, SiPostgresql } from 'react-icons/si'
+import { Database, Bot } from 'lucide-react'
+import { motion, MotionConfig } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUp,
@@ -30,7 +33,6 @@ import pythonIcon from '../assets/icon/python.png'
 import javaIcon from '../assets/icon/java.png'
 import sqlIcon from '../assets/icon/sql.png'
 import githubIcon from '../assets/icon/github.png'
-import linkedinIcon from '../assets/icon/linkedin.png'
 import emailIcon from '../assets/icon/correo.png'
 
 const navItems = [
@@ -38,6 +40,7 @@ const navItems = [
   ['Sobre mí', '#sobre-mi'],
   ['Proyectos', '#proyectos'],
   ['Experiencia', '#experiencia'],
+  ['Certificaciones', '#certificaciones'],
   ['Habilidades', '#habilidades'],
   ['Contacto', '#contacto'],
 ]
@@ -58,19 +61,41 @@ const programmingLanguages = [
 ]
 
 const technologies = [
-  { name: 'React', label: '⚛' },
-  { name: 'Node.js', label: 'JS' },
-  { name: 'AWS', label: 'AWS' },
-  { name: 'Oracle Cloud', label: 'OCI' },
-  { name: 'Linux', label: '⌘' },
-  { name: 'Oracle Database', label: 'DB' },
-  { name: 'Git', label: 'Git' },
-  { name: 'Docker', label: 'DK' },
-  { name: 'VMware', label: 'VM' },
-  { name: 'Render', label: 'R' },
+  ['Oracle Database', SiOracle, '#ff675c'],
+  ['Oracle Cloud', SiOracle, '#ff675c'],
+  ['AWS', FaAws, '#ffb341'],
+  ['Linux', FaLinux, '#ffdb75'],
+  ['Docker', SiDocker, '#49afff'],
+  ['NGINX', SiNginx, '#49cd80'],
+  ['PostgreSQL', SiPostgresql, '#80b7de'],
+  ['React', SiReact, '#61dafb'],
+  ['Node.js', SiNodedotjs, '#84cd69'],
+  ['Git', SiGit, '#ff795f'],
+  ['VMware', SiVmware, '#e2e2f2'],
+  ['Render', SiRender, '#cbb7ff'],
+].map(([name, icon, color]) => ({ name, icon, color }))
+
+const credentials = [
+  { title: 'AWS Certified AI Practitioner', issuer: 'Amazon Web Services', date: 'Dic. 2026', icon: FaAws, color: '#ffb341' },
+  { title: 'Oracle Data Platform 2025 Certified Foundations Associate', issuer: 'Oracle', date: 'Oct. 2025', icon: SiOracle, color: '#ff776d' },
+  { title: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate', issuer: 'Oracle', date: 'Oct. 2025', icon: SiOracle, color: '#ff776d' },
+  { title: 'Oracle Cloud Infrastructure 2025 Certified Foundations Associate', issuer: 'Oracle', date: 'Oct. 2025', icon: SiOracle, color: '#ff776d' },
+  { title: 'Linux Essentials', issuer: 'Linux', icon: FaLinux, color: '#ffdb75' },
 ]
 
 const projects = [
+  {
+    title: 'Migración de AWS a OCI',
+    description: 'Participé en la migración de una plataforma Oracle. Trabajé en la importación de la base de datos y en la configuración de WebLogic, Forms y Reports en OCI.',
+    icon: Database,
+    stack: ['Oracle Database', 'WebLogic', 'OCI'],
+  },
+  {
+    title: 'Asistente personal en Telegram',
+    description: 'Desarrollé un servicio que sincroniza tareas de Notion con PostgreSQL para consultar mi agenda desde Telegram. Lo despliego en mi servidor con Docker Compose.',
+    icon: Bot,
+    stack: ['Python', 'PostgreSQL', 'Docker'],
+  },
   {
     title: 'Casita Bakery',
     description: 'Emprendimiento propio de repostería con presencia digital y sistema web para mostrar productos, recibir pedidos y facilitar la comunicación con los clientes.',
@@ -128,7 +153,7 @@ const contactMethods = [
     title: 'LinkedIn',
     value: 'Abdiel Mendoza',
     href: 'https://www.linkedin.com/in/abdiel-mendoza-8b476b320/',
-    icon: <img src={linkedinIcon} alt="" />,
+    icon: <FaLinkedinIn size={22} aria-hidden />,
     className: 'linkedin',
     external: true,
   },
@@ -151,7 +176,7 @@ function SkillGrid({ items }) {
     <div className="skills-grid">
       {items.map(skill => (
         <div className="skill-card" key={skill.name}>
-          {skill.image ? <img src={skill.image} alt={skill.name} /> : <span className="skill-symbol">{skill.label}</span>}
+          {skill.image ? <img src={skill.image} alt="" /> : <skill.icon size={34} color={skill.color} aria-hidden />}
           <span>{skill.name}</span>
         </div>
       ))}
@@ -176,7 +201,7 @@ export default function App() {
 
         if (visibleEntry) setActiveSection(visibleEntry.target.id)
       },
-      { rootMargin: '-24% 0px -58% 0px', threshold: [0.05, 0.2, 0.45, 0.7] },
+      { rootMargin: '-24% 0px -58% 0px', threshold: 0 },
     )
 
     sections.forEach(section => observer.observe(section))
@@ -189,7 +214,7 @@ export default function App() {
   }
 
   return (
-    <div className="page-shell">
+    <MotionConfig reducedMotion="user"><div className="page-shell">
       <header className="topbar">
         <a href="#inicio" className="logo" aria-label="Inicio" onClick={() => handleNavClick('#inicio')}>
           <img src={logoImage} alt="Logo de Abdiel Mendoza" />
@@ -212,7 +237,7 @@ export default function App() {
         <a className="cv-button desktop-cv" href={cvUrl} download="CV Abdiel Mendoza.pdf">
           Descargar CV <Download size={15} />
         </a>
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menú">
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen}>
           {menuOpen ? <X /> : <Menu />}
         </button>
       </header>
@@ -222,8 +247,8 @@ export default function App() {
           <motion.div className="hero-content" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }}>
             <span className="hello">¡Hola! Soy</span>
             <h1>Abdiel Mendoza</h1>
-            <h2>Analista de Sistemas & Desarrollador</h2>
-            <p>Combino desarrollo de software, automatización e infraestructura para crear soluciones tecnológicas seguras, funcionales y orientadas a resolver necesidades reales del negocio.</p>
+            <h2>Analista de sistemas y desarrollador</h2>
+            <p>Administro bases de datos Oracle e infraestructura en OCI y AWS. Desarrollo aplicaciones web y automatizo tareas de operación con Python y SQL.</p>
             <div className="hero-buttons">
               <a href="#proyectos" className="primary-button">Ver proyectos <ArrowRight size={17} /></a>
               <a href="#contacto" className="outline-button">Contáctame <Mail size={17} /></a>
@@ -233,7 +258,7 @@ export default function App() {
             </div>
             <div className="social-icons">
               <a href="https://github.com/Mendo0729" target="_blank" rel="noreferrer" aria-label="GitHub"><img src={githubIcon} alt="GitHub" /></a>
-              <a href="https://www.linkedin.com/in/abdiel-mendoza-8b476b320/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src={linkedinIcon} alt="LinkedIn" /></a>
+              <a href="https://www.linkedin.com/in/abdiel-mendoza-8b476b320/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedinIn aria-hidden /></a>
               <a href="mailto:abdielmendoza2906@gmail.com" aria-label="Correo"><img src={emailIcon} alt="Correo" /></a>
               <a href="tel:+50768883551" aria-label="Llamar"><Phone size={20} /></a>
               <a href="https://wa.me/50768883551" target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={20} /></a>
@@ -249,9 +274,9 @@ export default function App() {
           <div className="about-copy">
             <Label>Sobre mí</Label>
             <h2>Desarrollo e infraestructura en un mismo perfil</h2>
-            <p>Soy Analista de Sistemas y desarrollador freelancer. Creo aplicaciones web, automatizaciones y soluciones digitales, y también administro, soporte y monitoreo plataformas tecnológicas empresariales en entornos on-premise y cloud.</p>
-            <p>Trabajo con React, JavaScript, Python, SQL, Oracle Linux, Oracle Database, Oracle WebLogic Server, Oracle Forms & Reports, OCI y AWS. Esta combinación me permite comprender una solución desde el código y los datos hasta su despliegue, operación, seguridad y disponibilidad.</p>
-            <p>He participado en proyectos de desarrollo, mantenimiento, migración, implementación, actualización y soporte, incluyendo Oracle ASM, Data Guard, middleware Oracle, alta disponibilidad y ambientes críticos de producción.</p>
+            <p>En Solusoft administro, monitoreo y brindo soporte a plataformas Oracle en centros de datos y en la nube. Cuando una aplicación se vuelve lenta, reviso las consultas, los recursos del servidor y la conexión entre servicios para identificar la causa.</p>
+            <p>Trabajo con Oracle Linux, ASM y Data Guard para mantener los datos disponibles y comprobar que las bases de contingencia estén sincronizadas.</p>
+            <p>Como desarrollador independiente, creo aplicaciones con React y Python y me encargo de desplegarlas y mantenerlas.</p>
           </div>
           <div className="value-grid">
             {values.map(({ icon: Icon, title, text }) => (
@@ -266,18 +291,22 @@ export default function App() {
 
         <section className="projects section-block" id="proyectos">
           <Label>Proyectos</Label>
-          <h2>Soluciones que he desarrollado</h2>
+          <h2>Infraestructura, automatización y web</h2>
           <div className="project-grid">
             {projects.map((project, index) => (
               <motion.article className="project-card" key={project.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .08 }}>
-                <img className="project-cover" src={project.image} alt={project.title} />
+                {project.icon ? (
+                  <div className="project-cover system-cover" aria-hidden="true">
+                    <project.icon size={64} strokeWidth={1.4} />
+                  </div>
+                ) : <img className="project-cover" src={project.image} alt="" loading="lazy" />}
                 <div className="project-body">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   <div className="project-tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
-                  <div className="project-actions">
+                  {project.site && <div className="project-actions">
                     <a href={project.site} target="_blank" rel="noreferrer">Visitar sitio <ArrowUpRight size={16} /></a>
-                  </div>
+                  </div>}
                 </div>
               </motion.article>
             ))}
@@ -316,6 +345,23 @@ export default function App() {
               </div>
               <time>Sept. 2024 — dic. 2024</time>
             </div>
+          </div>
+        </section>
+
+        <section className="section-block" id="certificaciones">
+          <Label>Certificaciones</Label>
+          <h2>Cloud, datos e inteligencia artificial</h2>
+          <div className="credential-grid">
+            {credentials.map(({ title, issuer, date, icon: Icon, color }, index) => (
+              <motion.article key={title} className="credential" initial={{ y: 12 }}
+                whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ delay: index * .05 }}>
+                <div className="issuer-logo" style={{ color }}><Icon size={36} aria-hidden /></div>
+                <div>
+                  <span>{issuer}{date && ' · ' + date}</span>
+                  <h3>{title}</h3>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </section>
 
@@ -380,6 +426,6 @@ export default function App() {
         <span>© 2026 Abdiel Mendoza. Todos los derechos reservados.</span>
       </footer>
       <a className="back-top" href="#inicio" aria-label="Volver arriba"><ArrowUp size={17} /></a>
-    </div>
+    </div></MotionConfig>
   )
 }
