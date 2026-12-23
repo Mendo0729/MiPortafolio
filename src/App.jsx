@@ -20,12 +20,13 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import logoImage from '../assets/img/logo.png'
+import logoImage from '../assets/web/logo.webp'
 import cvUrl from '../assets/CV Abdiel Mendoza.pdf?url'
-import heroImage from '../assets/img/hero-abdiel-animado.png'
-import bakeryImage from '../assets/img/Casita-Bakery.png'
-import sharedWalletImage from '../assets/img/sharedwallet.png'
-import coinpsiImage from '../assets/img/coinpsi.png'
+import closetImage from '../assets/web/closet.webp'
+import heroImage from '../assets/web/hero-abdiel-animado.webp'
+import bakeryImage from '../assets/web/Casita-Bakery.webp'
+import sharedWalletImage from '../assets/web/sharedwallet.webp'
+import coinpsiImage from '../assets/web/coinpsi.webp'
 import htmlIcon from '../assets/icon/html5.png'
 import cssIcon from '../assets/icon/css3.png'
 import jsIcon from '../assets/icon/js.png'
@@ -83,21 +84,26 @@ const credentials = [
   { title: 'Linux Essentials', issuer: 'Linux', icon: FaLinux, color: '#ffdb75' },
 ]
 
+const categories = ['Todos', 'Desarrollo web', 'Infraestructura y cloud', 'Bases de datos', 'Automatización']
+
 const projects = [
   {
     title: 'Migración de AWS a OCI',
+    categories: ['Infraestructura y cloud', 'Bases de datos'],
     description: 'Participé en la migración de una plataforma Oracle. Trabajé en la importación de la base de datos y en la configuración de WebLogic, Forms y Reports en OCI.',
     icon: Database,
     stack: ['Oracle Database', 'WebLogic', 'OCI'],
   },
   {
     title: 'Asistente personal en Telegram',
+    categories: ['Automatización', 'Bases de datos'],
     description: 'Desarrollé un servicio que sincroniza tareas de Notion con PostgreSQL para consultar mi agenda desde Telegram. Lo despliego en mi servidor con Docker Compose.',
     icon: Bot,
     stack: ['Python', 'PostgreSQL', 'Docker'],
   },
   {
     title: 'Casita Bakery',
+    categories: ['Desarrollo web'],
     description: 'Emprendimiento propio de repostería con presencia digital y sistema web para mostrar productos, recibir pedidos y facilitar la comunicación con los clientes.',
     image: bakeryImage,
     stack: ['Emprendimiento', 'E-commerce', 'Web'],
@@ -105,6 +111,7 @@ const projects = [
   },
   {
     title: 'SharedWallet',
+    categories: ['Desarrollo web'],
     description: 'Aplicación web para administrar gastos y finanzas compartidas, registrar movimientos, organizar balances y facilitar el control financiero entre varios usuarios.',
     image: sharedWalletImage,
     stack: ['Finanzas', 'Aplicación web', 'Cloud'],
@@ -112,6 +119,7 @@ const projects = [
   },
   {
     title: 'Coinpsi',
+    categories: ['Desarrollo web'],
     description: 'Plataforma web corporativa orientada a presentar servicios, programas y recursos de psicología de forma clara, accesible y profesional para sus usuarios.',
     image: coinpsiImage,
     stack: ['Plataforma web', 'Servicios', 'Producción'],
@@ -119,8 +127,9 @@ const projects = [
   },
   {
     title: 'My Virtual Closet',
+    categories: ['Desarrollo web'],
     description: 'Aplicación web progresiva para organizar prendas, crear outfits y gestionar un armario virtual desde el móvil o escritorio, incorporando procesamiento de imágenes y funciones asistidas por IA.',
-    image: 'https://raw.githubusercontent.com/Mendo0729/My-Virtual-Closet/main/src/assets/logo-my-virtual-closet.png',
+    image: closetImage,
     stack: ['PWA', 'React', 'IA'],
     site: 'https://closet.mendotech.lat',
   },
@@ -185,6 +194,8 @@ function SkillGrid({ items }) {
 }
 
 export default function App() {
+  const [category, setCategory] = useState('Todos')
+  const visibleProjects = projects.filter(project => category === 'Todos' || project.categories.includes(category))
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('inicio')
 
@@ -266,7 +277,7 @@ export default function App() {
           </motion.div>
 
           <motion.div className="hero-visual hero-illustration" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .75, delay: .12 }}>
-            <img src={heroImage} alt="Ilustración de Abdiel Mendoza trabajando" />
+            <img src={heroImage} fetchPriority="high" alt="Ilustración de Abdiel Mendoza trabajando" />
           </motion.div>
         </section>
 
@@ -292,14 +303,21 @@ export default function App() {
         <section className="projects section-block" id="proyectos">
           <Label>Proyectos</Label>
           <h2>Infraestructura, automatización y web</h2>
+          <div className="project-filters" role="group" aria-label="Filtrar proyectos por categoría">
+            {categories.map(item => (
+              <button type="button" key={item} aria-pressed={category === item}
+                onClick={() => setCategory(item)}>{item}</button>
+            ))}
+            <span role="status">{visibleProjects.length} {visibleProjects.length === 1 ? 'proyecto' : 'proyectos'}</span>
+          </div>
           <div className="project-grid">
-            {projects.map((project, index) => (
-              <motion.article className="project-card" key={project.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .08 }}>
+            {visibleProjects.map((project) => (
+              <motion.article className="project-card" key={project.title} initial={{ y: 12 }} whileInView={{ y: 0 }} viewport={{ once: true }}>
                 {project.icon ? (
-                  <div className="project-cover system-cover" aria-hidden="true">
+                  <div className="project-cover system-cover" data-bot={project.icon === Bot} aria-hidden="true">
                     <project.icon size={64} strokeWidth={1.4} />
                   </div>
-                ) : <img className="project-cover" src={project.image} alt="" loading="lazy" />}
+                ) : <img className="project-cover" data-logo={project.image === closetImage} src={project.image} alt="" loading="lazy" />}
                 <div className="project-body">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>

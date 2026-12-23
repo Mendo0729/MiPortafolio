@@ -153,7 +153,7 @@ footer { padding: 18px 0 28px; text-align: center; color: #737581; font-size: .7
     linear-gradient(90deg, #9273ff0d 1px, transparent 1px) center / 24px 24px,
     #100e20;
 }
-.project-card:nth-child(2) .system-cover { color: #7cd9ff; background-color: #081e31; }
+.system-cover[data-bot="true"] { color: #7cd9ff; background-color: #081e31; }
 .project-body p { font-size: .9rem; }
 .project-card, .project-body { display: flex; flex-direction: column; }
 .project-body { flex: 1; }
@@ -186,4 +186,26 @@ footer { padding: 18px 0 28px; text-align: center; color: #737581; font-size: .7
   .credential { gap: 12px; padding: 16px; }
   .issuer-logo { flex-basis: 48px; height: 48px; }
   .credential h3 { font-size: .94rem; }
+}
+
+.project-cover[data-logo="true"] { object-fit: contain; padding: 12px; }
+.project-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 24px; }
+.project-filters button {
+  font: inherit;
+  font-size: .85rem;
+  padding: 10px 15px;
+  min-height: 42px;
+  border-radius: 22px;
+  color: #d6d3e1;
+  border: 1px solid #393747;
+  background: #10121b;
+  cursor: pointer;
+}
+.project-filters button:hover { border-color: #ab85ff; }
+.project-filters button:focus-visible { outline: 2px solid #c7b0ff; outline-offset: 3px; }
+.project-filters button[aria-pressed="true"] { color: white; background: #6d35d4; border-color: #9f72ff; }
+.project-filters span { margin-left: auto; color: var(--muted); font-size: .84rem; }
+@media (max-width: 620px) {
+  .project-filters button { padding: 9px 12px; font-size: .8rem; }
+  .project-filters span { width: 100%; margin-top: 4px; }
 }
