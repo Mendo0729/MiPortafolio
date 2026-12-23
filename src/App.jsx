@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import logoImage from '../assets/img/logo.png'
+import cvUrl from '../assets/CV Abdiel Mendoza.pdf?url'
 import heroImage from '../assets/img/hero-abdiel-animado.png'
 import bakeryImage from '../assets/img/Casita-Bakery.png'
 import sharedWalletImage from '../assets/img/sharedwallet.png'
@@ -208,7 +209,7 @@ export default function App() {
             )
           })}
         </nav>
-        <a className="cv-button desktop-cv" href="/assets/CV%20Abdiel%20Mendoza.pdf" download>
+        <a className="cv-button desktop-cv" href={cvUrl} download="CV Abdiel Mendoza.pdf">
           Descargar CV <Download size={15} />
         </a>
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menú">
@@ -226,6 +227,9 @@ export default function App() {
             <div className="hero-buttons">
               <a href="#proyectos" className="primary-button">Ver proyectos <ArrowRight size={17} /></a>
               <a href="#contacto" className="outline-button">Contáctame <Mail size={17} /></a>
+              <a className="outline-button mobile-cv" href={cvUrl} download="CV Abdiel Mendoza.pdf">
+                Descargar CV <Download size={17} />
+              </a>
             </div>
             <div className="social-icons">
               <a href="https://github.com/Mendo0729" target="_blank" rel="noreferrer" aria-label="GitHub"><img src={githubIcon} alt="GitHub" /></a>
